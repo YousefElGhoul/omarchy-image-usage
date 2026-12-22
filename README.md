@@ -1,5 +1,20 @@
 # Image Usage for Omarchy
 
+> **Retired.** This plugin is no longer maintained and no longer works as described.
+>
+> Codex image generation used to have its own limit (`imagegen_premium`, a daily
+> window). OpenAI now counts images against the same shared allowance as Codex
+> messages and cloud chats ([pricing](https://learn.chatgpt.com/docs/pricing)).
+> On 2026-12-22 a real `images/generations` request (HTTP 200) and every probe
+> variant answered only with the general `premium` headers (5h and weekly
+> windows), with no `image_gen`, `imagegen_premium` or `x-image-gen-*` headers.
+> There is no separate image limit left to read.
+>
+> The collector in this repository still treats whatever the probe returns as the
+> image limit, so it now shows the general Codex 5h/weekly usage under an image
+> label. Use Omarchy's `omarchy.agents` panel for Codex usage instead. An image
+> costs roughly 3-5 times a normal turn against that allowance.
+
 A native Omarchy bar widget for your ChatGPT subscription's image generation
 limit, the one Codex's built-in `image_gen` tool runs into. It shows how much
 of the limit is used and when it resets. It looks and behaves like the
